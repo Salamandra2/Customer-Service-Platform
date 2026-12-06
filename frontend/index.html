@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  />
+
+  <title>Customer Support</title>
+
+  <link
+    rel="stylesheet"
+    href="/static/style.css"
+  />
+</head>
+
+<body>
+
+  <div class="app-shell">
+
+    <aside
+      class="sidebar"
+      id="sidebar"
+    >
+
+      <div class="sidebar-header">
+
+        <div>
+          <p class="eyebrow">
+            SUPPORT DESK
+          </p>
+
+          <h1>
+            Conversations
+          </h1>
+        </div>
+
+        <button
+          class="icon-button mobile-only"
+          id="closeSidebar"
+          aria-label="Close conversations"
+        >
+          ×
+        </button>
+
+      </div>
+
+
+      <button
+        class="new-conversation"
+        id="newConversationButton"
+      >
+        + New conversation
+      </button>
+
+
+      <div
+        class="conversation-list"
+        id="conversationList"
+      >
+        <div class="empty-state">
+          Loading conversations...
+        </div>
+      </div>
+
+    </aside>
+
+
+    <main class="chat-panel">
+
+      <header class="chat-header">
+
+        <button
+          class="icon-button mobile-only"
+          id="openSidebar"
+          aria-label="Open conversations"
+        >
+          ☰
+        </button>
+
+
+        <div class="customer-info">
+
+          <div
+            class="avatar"
+            id="customerAvatar"
+          >
+            ?
+          </div>
+
+          <div>
+
+            <h2 id="customerName">
+              Select a conversation
+            </h2>
+
+            <p id="conversationSubject">
+              No conversation selected
+            </p>
+
+          </div>
+
+        </div>
+
+
+        <div
+          class="conversation-controls"
+          id="conversationControls"
+          hidden
+        >
+
+          <label>
+            Status
+
+            <select id="statusSelect">
+
+              <option value="open">
+                Open
+              </option>
+
+              <option value="in_progress">
+                In progress
+              </option>
+
+              <option value="waiting_customer">
+                Waiting for customer
+              </option>
+
+              <option value="transferred">
+                Transferred
+              </option>
+
+              <option value="resolved">
+                Resolved
+              </option>
+
+              <option value="closed">
+                Closed
+              </option>
+
+            </select>
+
+          </label>
+
+
+          <label>
+            Priority
+
+            <select id="prioritySelect">
+
+              <option value="low">
+                Low
+              </option>
+
+              <option value="normal">
+                Normal
+              </option>
+
+              <option value="high">
+                High
+              </option>
+
+              <option value="urgent">
+                Urgent
+              </option>
+
+            </select>
+
+          </label>
+
+        </div>
+
+      </header>
+
+
+      <section
+        class="messages"
+        id="messages"
+      >
+
+        <div class="welcome-state">
+
+          <div class="welcome-icon">
+            💬
+          </div>
+
+          <h3>
+            Support center
+          </h3>
+
+          <p>
+            Select a conversation or create
+            a new one to get started.
+          </p>
+
+        </div>
+
+      </section>
+
+
+      <form
+        class="composer"
+        id="messageForm"
+        hidden
+      >
+
+        <textarea
+          id="messageInput"
+          rows="1"
+          placeholder="Type a message..."
+          maxlength="5000"
+          required
+        ></textarea>
+
+        <button
+          type="submit"
+          id="sendButton"
+        >
+          Send
+        </button>
+
+      </form>
+
+    </main>
+
+  </div>
+
+
+  <div
+    class="modal-backdrop"
+    id="newConversationModal"
+    hidden
+  >
+
+    <div
+      class="modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modalTitle"
+    >
+
+      <div class="modal-header">
+
+        <h2 id="modalTitle">
+          New conversation
+        </h2>
+
+        <button
+          class="icon-button"
+          id="closeModal"
+          type="button"
+        >
+          ×
+        </button>
+
+      </div>
+
+
+      <form id="newConversationForm">
+
+        <label>
+          Customer name
+
+          <input
+            id="customerNameInput"
+            maxlength="120"
+            required
+          />
+        </label>
+
+
+        <label>
+          Subject
+
+          <input
+            id="subjectInput"
+            maxlength="200"
+            required
+          />
+        </label>
+
+
+        <label>
+          Priority
+
+          <select id="priorityInput">
+
+            <option value="low">
+              Low
+            </option>
+
+            <option
+              value="normal"
+              selected
+            >
+              Normal
+            </option>
+
+            <option value="high">
+              High
+            </option>
+
+            <option value="urgent">
+              Urgent
+            </option>
+
+          </select>
+
+        </label>
+
+
+        <div class="modal-actions">
+
+          <button
+            type="button"
+            class="secondary-button"
+            id="cancelModal"
+          >
+            Cancel
+          </button>
+
+          <button
+            type="submit"
+            class="primary-button"
+          >
+            Create conversation
+          </button>
+
+        </div>
+
+      </form>
+
+    </div>
+
+  </div>
+
+
+  <script
+    type="module"
+    src="/static/app.js"
+  ></script>
+
+</body>
+
+</html>
